@@ -1,0 +1,4 @@
+# Only index.php and file.php are meant to be called directly.
+<FilesMatch "^(config|lib)\.php$">
+  Require all denied
+</FilesMatch>

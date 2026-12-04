@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doc Jorge · Professional Portfolio</title>
+  <meta name="description" content="Professional portfolio of Doc Jorge: about, publications, curriculum vitae, honors and contact.">
+  <script>(function () { var t = localStorage.getItem('dj-theme'); if (t) document.documentElement.setAttribute('data-bs-theme', t); })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-root="./" class="pub book">
+
+<!-- Preloader: hidden once the portfolio data has loaded -->
+<div class="page-loader" aria-label="Loading">
+  <div class="text-center"><span class="brand-mark">DJ</span><div class="bar mx-auto"></div></div>
+</div>
+
+<div class="stripes stripes-top" aria-hidden="true"></div>
+
+<!-- ===== Navigation ===== -->
+<div class="pub-nav-wrap"><div class="container-xl px-3 px-md-4">
+  <nav class="book-nav navbar navbar-expand-lg">
+    <a href="#top" class="d-flex align-items-center gap-2 text-reset">
+      <span class="arch-mark">DJ</span>
+      <span class="lh-sm"><span class="book-brand d-block" id="navName">Doc Jorge</span><span class="small-xs text-muted">Digital Repository</span></span>
+    </a>
+    <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#pubNav" aria-label="Menu">
+      <i class="bi bi-list fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="pubNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+        <li class="nav-item"><a class="nav-link" href="#cv">Curriculum Vitae</a></li>
+        <li class="nav-item"><a class="nav-link" href="#honors">Honors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+        <button class="btn btn-ghost btn-icon" id="themeBtn" aria-label="Toggle dark mode"><i class="bi bi-moon"></i></button>
+        <a href="login.html" class="btn btn-outline-ink" id="adminBtn">Admin Login</a>
+      </div>
+    </div>
+  </nav>
+</div>
+</div>
+
+<!-- ===== Hero: portrait + title page with contents ===== -->
+<header class="container-xl px-3 px-md-4" id="top">
+  <div class="row align-items-center g-5 py-4 py-lg-5">
+    <div class="col-lg-5">
+      <div class="arch-wrap">
+        <span class="arch-outline" data-parallax="0.18" aria-hidden="true"></span>
+        <div class="arch-frame" data-parallax="0.06">
+          <div class="arch-photo" id="profilePhoto"><i class="bi bi-person"></i></div>
+          <div class="arch-stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <div class="seal" data-parallax="-0.12" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="seal-text"><defs><path id="sealPath" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0"/></defs>
+            <text><textPath href="#sealPath" id="sealText">PROFESSIONAL PORTFOLIO • DOC JORGE •</textPath></text></svg>
+          <i class="bi bi-mortarboard"></i>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="small text-muted mb-2">A professional portfolio of</div>
+      <h1 class="book-name mb-3" id="heroName">Doc <em>Jorge C. Bautista</em></h1>
+      <p class="book-tagline mb-4" data-p="intro"></p>
+
+      <div class="toc-label mb-2">Contents</div>
+      <ol class="toc mb-4">
+        <li><a href="#about"><span class="n">i.</span><span class="t">About the Author</span><span class="dots"></span><span class="m">Bio</span></a></li>
+        <li><a href="#publications"><span class="n">ii.</span><span class="t">Publications &amp; Projects</span><span class="dots"></span><span class="m" id="tocPubs">0 entries</span></a></li>
+        <li><a href="#cv"><span class="n">iii.</span><span class="t">Curriculum Vitae</span><span class="dots"></span><span class="m">Education, work</span></a></li>
+        <li><a href="#honors"><span class="n">iv.</span><span class="t">Honors &amp; Credentials</span><span class="dots"></span><span class="m" id="tocHonors">0 awards</span></a></li>
+        <li><a href="#contact"><span class="n">v.</span><span class="t">Write a Letter</span><span class="dots"></span><span class="m">Contact</span></a></li>
+      </ol>
+      <div class="d-flex flex-wrap align-items-center gap-4">
+        <a href="#contact" class="btn btn-maroon rounded-pill px-4">Get in Touch</a>
+        <a href="#publications" class="link-under">Read Publications →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== I. About ===== -->
+<section class="container-xl px-3 px-md-4 book-sec" id="about">
+  <span class="sec-deco" data-parallax="0.3" aria-hidden="true">I</span>
+  <h2 class="chapter"><span class="num">I.</span> About the Author</h2>
+  <div class="row g-4 g-lg-5">
+    <div class="col-lg-8"><div class="bio" id="bio"></div></div>
+    <div class="col-lg-4">
+      <aside class="quote-box">
+        <blockquote class="book-quote" id="quote"></blockquote>
+        <dl class="facts mb-0" id="facts"></dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== II. Publications ===== -->
+<section class="container-xl px-3 px-md-4 book-sec" id="publications">
+  <span class="sec-deco sec-deco-left" data-parallax="0.3" aria-hidden="true">II</span>
+  <div class="d-flex flex-wrap align-items-end gap-2 chapter-row">
+    <h2 class="chapter me-auto mb-0"><span class="num">II.</span> Publications &amp; Projects</h2>
+    <span class="small text-muted pb-2">Listed as references</span>
+  </div>
+  <div class="refs" id="pubList"></div>
+  <div class="text-center mt-3"><button class="btn btn-link link-under p-0 d-none" id="seeAllPubs">See all</button></div>
+</section>
+
+<!-- ===== III. Curriculum Vitae ===== -->
+<section class="cv-band" id="cv">
+  <div class="container-xl px-3 px-md-4">
+    <h2 class="chapter"><span class="num">III.</span> Curriculum Vitae</h2>
+    <div class="row g-5">
+      <div class="col-md-6"><div class="cv-label edu">Education</div><div class="tl edu" id="eduList"></div></div>
+      <div class="col-md-6"><div class="cv-label exp">Experience</div><div class="tl exp" id="expList"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== IV. Honors ===== -->
+<section class="container-xl px-3 px-md-4 book-sec" id="honors">
+  <h2 class="chapter"><span class="num">IV.</span> Honors &amp; Credentials</h2>
+  <div class="row g-4 justify-content-center text-center" id="honorGrid"></div>
+</section>
+
+<!-- ===== V. Write a letter ===== -->
+<section class="container-xl px-3 px-md-4 pb-4" id="contact">
+  <div class="letter-wrap">
+    <span class="envelope" data-parallax="0.15" aria-hidden="true"></span>
+    <div class="letter">
+      <span class="wax">DJ</span>
+      <div class="row g-0">
+        <div class="col-lg-5 letter-side">
+          <h2 class="letter-title">Write to<br><em id="letterName">Doc Jorge</em></h2>
+          <p class="mb-4 opacity-75">For invitations, meetings and inquiries.</p>
+          <dl class="letter-info mb-0" id="contactRows"></dl>
+          <p class="small mb-0 opacity-75 d-none" id="cEmpty">Contact details will appear here soon.</p>
+        </div>
+        <div class="col-lg-7 letter-paper">
+          <form id="msgForm" method="post" action="#" onsubmit="return false" novalidate>
+            <p class="dear mb-3">Dear <span id="dearName">Doc Jorge</span>,</p>
+            <label class="form-label" for="mMsg">Message</label>
+            <textarea class="ruled" id="mMsg" name="message" rows="4" required maxlength="2000"></textarea>
+            <div class="row g-3 mt-1">
+              <div class="col-sm-6"><label class="form-label" for="mName">Your name</label><input class="line-input" id="mName" name="name" required maxlength="120"></div>
+              <div class="col-sm-6"><label class="form-label" for="mEmail">Your email</label><input class="line-input" type="email" id="mEmail" name="email" required maxlength="160"></div>
+            </div>
+            <!-- left empty by people; spam bots fill it in -->
+            <div class="hp-field" aria-hidden="true"><label for="mWebsite">Website</label><input id="mWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="d-flex align-items-center justify-content-between mt-4">
+              <span class="sign">Respectfully yours</span>
+              <button class="btn btn-maroon rounded-pill px-4" type="submit">Send Letter</button>
+            </div>
+            <p class="small mt-2 mb-0 d-none text-maroon" id="msgError" role="alert"></p>
+            <p class="small text-muted mt-2 mb-0" id="msgNote">Your letter goes straight to the inbox. Replies come to your email.</p>
+          </form>
+          <div class="letter-sent d-none" id="msgSent" role="status" aria-live="polite">
+            <div class="sent-seal"><i class="bi bi-envelope-check"></i></div>
+            <h3 class="letter-title mb-2" style="font-size:2rem">Letter <em>sent</em></h3>
+            <p class="mb-4 text-muted" id="msgSentText">Thank you for writing. You'll get a reply by email.</p>
+            <button type="button" class="link-under btn btn-link p-0" id="msgAnother">Write another letter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center small text-muted py-4">© <span id="year"></span> <span id="footName">Doc Jorge</span>. All rights reserved.</footer>
+<div class="stripes stripes-bottom" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/portfolio-public.js"></script>
+<script src="assets/js/parallax.js"></script>
+<script src="assets/js/section-links.js"></script>
+</body>
+</html>

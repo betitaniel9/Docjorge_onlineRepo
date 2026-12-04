@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Shared file Â· Doc Jorge</title>
+  <script>(function () { var t = localStorage.getItem('dj-theme'); if (t) document.documentElement.setAttribute('data-bs-theme', t); })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-root="./">
+<div class="login-wrap">
+  <div class="dj-card login-card share-card">
+    <a href="./" class="d-flex align-items-center gap-2 text-reset mb-4">
+      <span class="brand-mark">DJ</span>
+      <span class="lh-sm"><span class="fw-700 d-block" id="ownerName">Doc Jorge</span><span class="small text-muted">Digital Repository</span></span>
+    </a>
+
+    <!-- loading -->
+    <div id="vLoading" class="py-4 text-center text-muted"><span class="spinner-border spinner-border-sm me-2"></span>Opening the linkâ€¦</div>
+
+    <!-- link can't be used -->
+    <div id="vProblem" class="d-none text-center py-2">
+      <span class="ichip ichip-lg bg-subtle text-muted mb-3"><i class="bi bi-link-45deg" id="problemIcon"></i></span>
+      <h1 class="serif mb-2" style="font-size:2.1rem" id="problemTitle">Link not available</h1>
+      <p class="text-muted mb-0" id="problemText"></p>
+    </div>
+
+    <!-- password -->
+    <form id="vLocked" class="d-none" method="post" action="#" novalidate>
+      <h1 class="serif mb-1" style="font-size:2.3rem">Protected <span class="serif-i">file</span></h1>
+      <p class="text-muted mb-4">Enter the password you were given to open this file.</p>
+      <div id="pwError" class="pill pill-private no-dot mb-3 w-100 py-2 px-3 d-none" style="border-radius:12px;white-space:normal"><i class="bi bi-exclamation-circle"></i><span></span></div>
+      <label class="form-label" for="sharePw">Password</label>
+      <div class="position-relative mb-4">
+        <input class="form-control pe-5" type="password" id="sharePw" name="password" required autocomplete="off">
+        <button type="button" class="btn btn-ghost btn-sm position-absolute top-50 end-0 translate-middle-y me-1" id="togglePw" aria-label="Show password"><i class="bi bi-eye"></i></button>
+      </div>
+      <button class="btn btn-maroon w-100" type="submit">Unlock <i class="bi bi-unlock ms-1"></i></button>
+    </form>
+
+    <!-- the file -->
+    <div id="vFile" class="d-none">
+      <div class="eyebrow mb-2" id="sharedBy">Shared with you</div>
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <span class="file-type file-type-lg" id="fileType">PDF</span>
+        <div class="min-w-0">
+          <h1 class="fs-5 fw-700 mb-1 text-break" id="fileName"></h1>
+          <div class="small text-muted" id="fileMeta"></div>
+        </div>
+      </div>
+      <div id="previewBox" class="share-preview d-none mb-3"><img alt="" id="previewImg"></div>
+      <div class="d-grid gap-2" id="fileActions"></div>
+      <p class="small-xs text-muted mt-3 mb-0" id="fileNote"></p>
+    </div>
+
+    <div class="text-center mt-4"><a href="./" class="small text-muted"><i class="bi bi-arrow-left me-1"></i>Visit the portfolio</a></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/share.js"></script>
+</body>
+</html>

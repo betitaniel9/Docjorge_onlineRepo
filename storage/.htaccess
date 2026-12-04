@@ -1,0 +1,3 @@
+# Uploaded files are private. They are only served through api/file.php,
+# which checks who is asking.
+Require all denied

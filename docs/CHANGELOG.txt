@@ -1,0 +1,224 @@
+==========================================================================
+ Doc Jorge Digital Repository - Development Log
+==========================================================================
+ Format:  [YYYY-MM-DD]  vX.Y.Z  - what changed
+ Add a new entry at the TOP each time you change the project.
+==========================================================================
+
+
+[2026-11-27]  v0.6.0  - Portfolio redesigned as a "printed book"
+--------------------------------------------------------------------------
+From "Doc Jorge Portfolio Redesign.pdf":
+  + Ruled-paper background, maroon/gold/blue stripes at top and bottom,
+    Cormorant Garamond serif for headings.
+  + Hero: arched portrait in a gold frame with a rotating "Professional
+    Portfolio" seal; title page with a Contents list (i.-v.) that
+    links to each chapter and shows live counts.
+  + I. About the Author: two-column biography with a drop cap, quote
+    box with Teaching / Research / Open to.
+  + II. Publications & Projects: listed like references (year, title,
+    authors, italic journal/publisher, type tag).
+  + III. Curriculum Vitae: maroon band with Education and Experience
+    timelines.
+  + IV. Honors & Credentials: gold medals (maroon ribbon for awards and
+    recognitions, blue for licenses and certificates).
+  + V. Write a Letter: letter-style contact card ("Dear Doc Jorge,",
+    ruled message lines, "Respectfully yours", wax seal).
+  - Removed from the page: scrolling roles band, stats chip, about
+    photo (their saved data is kept in the database).
+Portfolio editor:
+  + New: Consultation hours; Authors for each publication.
+  ~ "Headline" is now "Quote or teaching philosophy"; "Short
+    introduction" is now "One line under the name".
+  ~ Saving the profile only changes the fields on the form.
+Database (already applied to online_repo, nothing lost):
+  + profile.consultation_hours, publications.authors
+
+
+[2026-11-27]  v0.5.2  - Works with VS Code Live Server again
+--------------------------------------------------------------------------
+  + Pages opened with Live Server (port 55xx) get their data from XAMPP
+    at http://<same host>/docjorge/ (setting: XAMPP_FOLDER in store.js).
+  + The API allows only Live Server addresses on this computer
+    (CORS, api/config.php: allow_live_server). Set it to false before
+    putting the site online.
+  ~ Warning screen on Live Server now says to start Apache and MySQL.
+
+
+[2026-11-27]  v0.5.1  - Portfolio page revised (Portfolio page.pdf)
+--------------------------------------------------------------------------
+  + Background: faint dot grid with soft gold and rose glows.
+  + Hero: thin gold rings (one solid, one slowly turning dashed) behind
+    the portrait.
+  + Publications: covers show only the number; hovering (or tabbing to)
+    a card previews the type, title, venue/year and "Open". Under the
+    title: type on the left, year on the right. "Hover a card to
+    preview. Click to open." hint next to the title.
+  + New publication types: Research paper, Journal article, Book
+    chapter, Book, Conference paper, Project.
+  ~ Education & Experience labels in normal case; award cards without
+    the type label; contact rows use -> arrows.
+  ~ Opening the site through VS Code Live Server now shows "Open this
+    page through XAMPP" with a button to http://localhost/docjorge/.
+Database:
+  ~ publications.type enum extended. Already applied to the existing
+    online_repo database with ALTER TABLE (no data lost).
+
+
+[2026-11-27]  v0.5.0  - Runs on XAMPP: MySQL database "online_repo"
+--------------------------------------------------------------------------
+  - Removed the browser data store (assets/js/data.js and localStorage).
+    Old browser data is cleared automatically on first visit.
+  + api/ (PHP, runs in XAMPP) connects the pages to MySQL:
+      index.php  login/logout, save, delete, share/revoke, uploads,
+                 portfolio, activity log, reset
+      file.php   sends documents and pictures after checking access
+      lib.php    database connection, sessions, access rules
+      config.php database settings (XAMPP defaults: root, no password)
+  + storage/ holds uploaded files (blocked by .htaccess).
+  + Real logins: bcrypt passwords, PHP sessions, 5 failed tries = pause.
+  + Server checks every permission. Regular users only receive what is
+    shared with them. Only admins can change data.
+  + Real file uploads up to 40 MB (was 1.5 MB in the browser).
+  + Every change is saved to the database and logged in activity_log.
+  + Clear "Can't reach the database" screen with setup steps.
+  ~ All forms now use method="post", so a very fast submit can never put
+    a password in the address bar.
+  ~ View-only users: PDFs, images and text open in the browser; other
+    types need download access.
+Database:
+  + activity_log.user_name (names stay after a user is deleted).
+Tested with XAMPP's PHP 8.5 and MariaDB 10.11: imported the SQL and ran
+25 browser checks (login, folders, uploads, sharing, calendar, albums,
+photos, portfolio, users, logout, regular-user access). All passed.
+
+
+[2026-11-27]  v0.4.0  - Redesigned public portfolio
+--------------------------------------------------------------------------
+index.html rebuilt from the new portfolio mockup:
+  + Sticky top bar, then a maroon band of scrolling roles
+    ("Researcher * Author * Mentor ..."); pauses on hover.
+  + Hero: very large name with the last word in maroon italics,
+    portrait with a gold cap badge and a dark stats chip
+    (years, publications, awards).
+  + About: large photo, headline with gold/maroon accent words, short
+    biography and three fact cards (Teaching / Researching / Open to).
+  + Publications & Projects: numbered cards (01, 02 ...) in maroon,
+    blue, beige and dark; first 4 shown, "See all" for the rest.
+  + Education & Experience: full-width dark band, 4-column grid.
+  + Awards & Credentials: cards in maroon, cream and blue.
+  + "Let's work together": contact rows (email, phone, office,
+    LinkedIn) and a message form. With no server yet, "Send Message"
+    opens the visitor's email app addressed to the profile email.
+  + Dark mode and phone layouts for every section.
+Portfolio editor (pages/portfolio.html):
+  + New fields: Roles, About photo, Teaching, Researching, Open to,
+    LinkedIn. Put *stars* around headline words to colour them.
+  + Credential type "Recognition" added.
+Database:
+  + profile: linkedin_url, roles, teaching, research_focus, open_to,
+    about_photo_stored_name. credentials.type: + 'recognition'.
+
+
+[2026-11-27]  v0.3.0  - Location search
+--------------------------------------------------------------------------
+  + Location fields now suggest real places while you type:
+      - Calendar > Add Schedule > Location
+      - Pictures > New Album > Location
+      - Portfolio > Office address
+  + Uses the free Photon API (OpenStreetMap data, no API key):
+    assets/js/place-search.js. Results near the Philippines come first.
+  + Keyboard: Up/Down to move, Enter to pick, Esc to close.
+  + Shows "Searching places..." while loading, and still accepts typed
+    text if nothing is found or there is no internet.
+  + Calendar event locations open on OpenStreetMap when clicked.
+  ~ Portfolio: Office address now uses the full row width.
+  ! Needs internet for suggestions. Add data-place to any other input
+    to give it the same search.
+
+
+[2026-11-27]  v0.2.0  - Ripple dark mode, loading effects, no sample data
+--------------------------------------------------------------------------
+Dark mode
+  + Switching theme now spreads out as a circle ("ripple") from the
+    toggle that was clicked (View Transitions API; a growing-circle
+    overlay is used in browsers without it, e.g. Firefox).
+  + Respects "reduce motion" in the operating system (switches instantly).
+  + Public page moon/sun button uses the same ripple.
+
+Loading effects
+  + Full-page preloader on the public portfolio.
+  + Skeleton placeholders (shimmering grey shapes) on every dashboard
+    page while data loads, then content fades in.
+  + Thin maroon-to-gold progress bar at the top of the page.
+  + Spinners on buttons while working: Log in, Upload, Save profile,
+    Save lists.
+  + Pages wait for Store.ready(); put the backend fetch() there later.
+
+Data
+  - Removed ALL sample/dummy data (users, folders, files, schedules,
+    albums, portfolio placeholders) from data.js and online_repo.sql.
+  = Kept one admin account (admin@docjorge.local / admin123) so you can
+    log in. Change the password after the first login.
+  + Public portfolio hides empty parts and shows "Nothing added yet".
+  + Browsers that still had the old sample data saved start clean
+    (storage key changed to dj-online-repo-v2).
+  - Removed the demo accounts box from the login page.
+  ~ "Reset demo data" is now "Reset all data".
+
+
+[2026-11-27]  v0.1.0  - First front-end build (no backend yet)
+--------------------------------------------------------------------------
+Built from "Doc Jorge's Digital Repository - UI Concept.pdf".
+
+Stack
+  - HTML5, Bootstrap 5.3.3 (CDN), Bootstrap Icons 1.11.3 (CDN)
+  - Custom CSS theme: "Academic Gown" palette (assets/css/style.css)
+  - Vanilla JavaScript (no framework)
+  - Google Fonts: Instrument Serif (titles), Plus Jakarta Sans (UI)
+
+Pages
+  + index.html ............ Public portfolio (hero, about, education,
+                             experience, awards, publications, contact)
+  + login.html ............ Admin / user login
+  + pages/documents.html .. Folders, files, upload, sharing permissions
+                             (regular users see "Shared with me")
+  + pages/calendar.html ... Month / week / day views, add/edit/delete
+                             schedules, upcoming list
+  + pages/pictures.html ... Albums by category, drag-and-drop upload,
+                             album view with lightbox, visibility
+                             (public / selected users / private)
+  + pages/portfolio.html .. Admin editor for everything on index.html
+  + pages/users.html ...... Users, per-user access, activity log,
+                             export JSON, reset demo data
+
+Features
+  + Light and dark mode (saved per browser)
+  + Ctrl+K focuses the search box on every dashboard page
+  + Responsive: sidebar becomes a slide-out menu on phones/tablets
+  + Notifications bell lists schedules in the next 7 days
+
+Data
+  + assets/js/data.js holds the demo data (same as the SQL starter data)
+  + assets/js/store.js saves changes in the browser's localStorage
+  + database/online_repo.sql is ready to import into XAMPP (phpMyAdmin)
+    for when a backend is added
+
+Known limitations (because there is no backend yet)
+  ! Logins are checked in the browser. NOT secure. Demo only.
+  ! Data lives in one browser only. Another computer will not see it.
+  ! Browser storage is about 5 MB: uploaded files over 1.5 MB keep their
+    details but not their content; pictures are resized to 1000 px.
+  ! Sample files in the demo data have no real content to open.
+
+
+--------------------------------------------------------------------------
+ TO DO (next steps)
+--------------------------------------------------------------------------
+  [x] Connect online_repo through PHP (v0.5.0)
+  [x] store.js uses fetch() calls (v0.5.0)
+  [x] Real login with hashed passwords (v0.5.0)
+  [x] Uploads stored on the server, blocked from direct access (v0.5.0)
+  [ ] Fill in the real portfolio content (name, photo, degrees, awards)
+  [ ] Change the admin password after the first login
+  [ ] Use HTTPS before putting the site on the internet

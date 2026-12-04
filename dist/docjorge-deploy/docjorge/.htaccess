@@ -1,0 +1,53 @@
+# =====================================================================
+#  Site-wide web server rules (Apache). Safe on XAMPP too.
+# =====================================================================
+
+# No folder listings
+Options -Indexes
+
+# Send visitors to the secure https:// address (skipped on this computer).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Short addresses (live site only; on this computer the site sits in a subfolder):
+  #   /index.html            ->  /
+  #   /login.html?next=...   ->  /login?next=...
+  #   /pages/documents.html  ->  /pages/documents
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+((?:[^?\s]*/)?)index\.html[?\s] [NC]
+  RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?$ [NC]
+  RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+([^?\s]+)\.html[?\s] [NC]
+  RewriteRule ^ https://%{HTTP_HOST}/%1 [R=301,L,NE]
+  # ...and the short address quietly shows the .html page
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Other websites may not show these pages inside a frame (stops click-jacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Content-Security-Policy "frame-ancestors 'self'"
+  # Browsers must not guess file types
+  Header always set X-Content-Type-Options "nosniff"
+  # Don't pass full addresses (e.g. share links) to other sites
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # The site never needs the camera, microphone or location
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+  # Once on https, browsers stay on https
+  Header always set Strict-Transport-Security "max-age=15552000" "expr=%{HTTPS} == 'on'"
+  # Don't announce the PHP version
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+</IfModule>
+
+# Files that are not part of the website
+<FilesMatch "(\.(md|sql|ps1|log|ini|bak|sh|zip|json)|^\..*)$">
+  Require all denied
+</FilesMatch>

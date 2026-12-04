@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documents · Doc Jorge</title>
+  <script>(function () { var t = localStorage.getItem('dj-theme'); if (t) document.documentElement.setAttribute('data-bs-theme', t); })();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body data-root="../">
+<div class="sidebar-backdrop"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <div class="topbar" id="topbar"></div>
+
+    <!-- ===== Admin view: one place for folders and files ===== -->
+    <div id="adminView" class="d-none">
+      <div class="d-flex flex-wrap align-items-end gap-3 mb-4">
+        <div class="me-auto min-w-0">
+          <div class="crumbs" id="crumbs"></div>
+          <h1 class="page-title text-truncate" id="folderTitle">Documents</h1>
+        </div>
+        <button class="btn btn-light-card" data-new-folder="top"><i class="bi bi-folder-plus me-1"></i>New Folder</button>
+        <button class="btn btn-maroon" data-upload><i class="bi bi-upload me-2"></i>Upload</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="dj-card dj-card-sm stat"><span class="ichip bg-maroon-soft"><i class="bi bi-file-earmark-text"></i></span><div><div class="label">Documents</div><div class="num" id="statDocs">0</div></div><span class="hint d-none d-sm-inline" id="statSize"></span></div></div>
+        <div class="col-6 col-xl-3"><div class="dj-card dj-card-sm stat"><span class="ichip bg-blue-soft"><i class="bi bi-folder2"></i></span><div><div class="label">Folders</div><div class="num" id="statFolders">0</div></div><span class="hint d-none d-sm-inline" id="statLevels"></span></div></div>
+        <div class="col-6 col-xl-3"><div class="dj-card dj-card-sm stat"><span class="ichip bg-gold-soft"><i class="bi bi-people"></i></span><div><div class="label">Shared</div><div class="num" id="statShared">0</div></div><span class="hint d-none d-sm-inline">Users or links</span></div></div>
+        <div class="col-6 col-xl-3"><div class="dj-card dj-card-sm stat"><span class="ichip bg-subtle text-muted"><i class="bi bi-lock"></i></span><div><div class="label">Private</div><div class="num" id="statPrivate">0</div></div><span class="hint d-none d-sm-inline">Only you</span></div></div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Folder tree -->
+        <div class="col-lg-4 col-xl-3">
+          <div class="dj-card explorer-tree">
+            <div class="d-flex align-items-center mb-2">
+              <h2 class="fs-6 fw-700 m-0">Folders</h2>
+              <button class="btn btn-ghost btn-sm ms-auto" data-new-folder="top" title="New folder" aria-label="New folder"><i class="bi bi-plus-lg"></i></button>
+            </div>
+            <nav id="folderTree" aria-label="Folders"></nav>
+          </div>
+        </div>
+
+        <!-- Contents of the open folder -->
+        <div class="col-lg-8 col-xl-9">
+          <div class="dj-card explorer-main" id="dropArea">
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <h2 class="fs-6 fw-700 m-0 text-truncate" id="filesTitle">Contents</h2>
+              <span class="small-xs text-muted d-none d-md-inline ms-2" id="dragHint"><i class="bi bi-arrows-move me-1"></i>Drag files here to upload, or onto a folder to move</span>
+              <div class="seg ms-auto" role="group" aria-label="View">
+                <button data-view="grid" title="Icons"><i class="bi bi-grid-3x3-gap"></i></button>
+                <button data-view="list" title="List"><i class="bi bi-list-ul"></i></button>
+              </div>
+            </div>
+            <div id="fileArea"></div>
+            <div class="drop-overlay" aria-hidden="true"><div><i class="bi bi-cloud-arrow-up"></i><span id="dropOverlayText">Drop to upload here</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Regular user view: files shared with them ===== -->
+    <div id="userView" class="d-none">
+      <div class="mb-4">
+        <div class="crumbs">Documents</div>
+        <h1 class="page-title">Shared <span class="serif-i">with me</span></h1>
+      </div>
+      <div class="dj-card"><div id="sharedArea"></div></div>
+    </div>
+  </main>
+</div>
+
+<!-- ===== New / rename folder ===== -->
+<div class="modal fade" id="folderModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="folderForm" method="post" action="#">
+      <div class="modal-header"><h5 class="modal-title" id="folderModalTitle">New folder</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <div id="parentRow">
+          <label class="form-label" for="fParent">Inside</label>
+          <select class="form-select mb-3" name="parentId" id="fParent"></select>
+        </div>
+        <label class="form-label" for="fName">Folder name</label>
+        <input class="form-control mb-3" name="name" id="fName" required maxlength="150" placeholder="e.g. Conference Papers">
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="private" id="fPrivate"><label class="form-check-label" for="fPrivate">Private folder (hidden from shared users)</label></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-maroon">Save</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Upload ===== -->
+<div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="uploadForm" method="post" action="#">
+      <div class="modal-header"><h5 class="modal-title">Upload files</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <label class="form-label" for="uploadFolder">Folder</label>
+        <select class="form-select mb-3" name="folderId" id="uploadFolder"></select>
+        <label class="form-label">Files</label>
+        <label class="file-drop mb-1" id="dropZone" for="uploadInput">
+          <i class="bi bi-cloud-arrow-up fs-3 d-block mb-1"></i>
+          <span class="fw-600">Drop files here</span> or <span class="text-maroon fw-600">browse</span>
+          <input type="file" id="uploadInput" multiple class="visually-hidden"
+                 accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.rtf,.odt,.ods,.odp,.zip,.jpg,.jpeg,.png">
+        </label>
+        <div class="small-xs text-muted mb-2">PDF, Word, PowerPoint, Excel, text, images or ZIP. Up to 40 MB each.</div>
+        <div id="pendingList" class="d-grid gap-1 mb-3"></div>
+        <div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="allowDownload" id="uAllow"><label class="form-check-label" for="uAllow">Allow download</label></div>
+        <div class="form-check"><input class="form-check-input" type="checkbox" name="private" id="uPrivate"><label class="form-check-label" for="uPrivate">Make private</label></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-maroon" id="uploadBtn"><i class="bi bi-upload me-2"></i>Upload</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Edit file details ===== -->
+<div class="modal fade" id="fileModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="fileForm" method="post" action="#">
+      <div class="modal-header"><h5 class="modal-title">Rename or move file</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" name="id">
+        <label class="form-label">File name</label>
+        <input class="form-control mb-3" name="name" required maxlength="255">
+        <label class="form-label">Folder</label>
+        <select class="form-select" name="folderId" id="fileFolder"></select>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-ghost" data-bs-dismiss="modal">Cancel</button><button class="btn btn-maroon">Save</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== File pop-up: details, sharing with people, share links ===== -->
+<div class="modal fade" id="docModal" tabindex="-1" aria-hidden="true" aria-labelledby="docModalTitle">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable doc-modal">
+    <div class="modal-content">
+      <div class="modal-header align-items-start" id="docModalHead"></div>
+      <div class="modal-body" id="docModalBody"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/store.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/pages/documents.js"></script>
+</body>
+</html>
